@@ -1,0 +1,22 @@
+name: My First Github Actions
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        java-version: ["17", "21"]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: "temurin"
+          java-version: ${{ matrix.java-version }}
+      - name: Compile
+        run: javac -d out Calculator.java Main.java CalculatorTest.java
+      - name: Run App
+        run: java -cp out Main
+      - name: Run Tests
+        run: java -cp out CalculatorTest
